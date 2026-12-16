@@ -185,19 +185,23 @@
       });
 
       if (!GEM_PROJECT_KEY.includes("project-key-")) {
-        gem.init(GEM_PROJECT_KEY).then(() => {
-          window.addEventListener("gem:boot-ready", () => {
-            console.log("GEM4D scene ready");
+        // Register this before calling gem.init(). The event fires once and is
+        // not replayed for listeners added later.
+        window.addEventListener("gem:boot-ready", () => {
+          console.log("GEM4D scene ready");
 
-            // Examples:
-            // gem.sound.play("sound-file-id");
-            // gem.scene.enterVRMode();
-            // gem.autobahn.onReady().then(() => {
-            //     gem.autobahn.subscribe("my-custom-event", (data) => {
-            //         console.log("Realtime event:", data);
-            //     });
-            // });
-          });
+          // Examples:
+          // gem.sound.play("sound-file-id");
+          // gem.scene.enterVRMode();
+          // gem.autobahn.onReady().then(() => {
+          //     gem.autobahn.subscribe("my-custom-event", (data) => {
+          //         console.log("Realtime event:", data);
+          //     });
+          // });
+        });
+
+        gem.init(GEM_PROJECT_KEY).catch((error) => {
+          console.error("GEM4D could not start.", error);
         });
       }
     </script>
